@@ -257,7 +257,7 @@ end MAIS.O4.Rank
 namespace MAIS.O4.Select
 noncomputable section
 open O4FirstCap Rank Set MeasureTheory SparseUniform
-variable {n m : ℕ} {s z c : ℝ}
+variable {m n : ℕ} {s z c : ℝ}
 /-- Actual matrix and bias stationarity equations. -/
 def stressEq (S : ℝ) (W : Net n m) (b : X m) : Prop :=
   W * (stress S W b + (stress S W b).transpose) = 0 ∧
@@ -640,7 +640,8 @@ end MAIS.O4.V2.Witness
 namespace MAIS.O4.V2.Recover
 noncomputable section
 open Physical QR Rank O4FirstCap MAIS.PolynomialBranches
-variable {ι : Type} {n m d : ℕ} {q h y : ℝ}
+section
+variable {ι : Type} {d n m : ℕ} {q h y : ℝ}
 /-- Only chart coordinates before the selected coordinate are fixed. -/
 def fixes (e : ι ≃ Fin d) (k : ℕ) (x z : ι → ℝ) := ∀ j, (e j).val < k → z j = x j
 /-- Real optimizer candidates in the triangular chart. -/
@@ -675,6 +676,9 @@ theorem recover (hn : 0 < n) (hm : n ≤ m) (hq : 0 < q) (hq' : q < 1) (hh : h �
     ∃ w : V n m, optimum (n:=n) (m:=m) (1-q) (Real.sqrt h) (ofChart w).1 (ofChart w).2 ∧
       ∀ i : Coord n m, IsLeast {a : ℝ | ∀ᶠ δ in 𝓝[>] (0:ℝ), strict e i w q h L a δ} (w i) := by
   sorry
+end
+variable {n m d : ℕ} {q h y : ℝ}
+variable (e : Coord n m ≃ Fin d)
 /-- The ordered recovery prefix and the physical parameters. -/
 abbrev Info (n m : ℕ) := Coord n m ⊕ Inputs
 section
