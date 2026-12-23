@@ -1,0 +1,65 @@
+version: "v0.4"
+project:
+  name: "Coherence caps for tied ReLU reconstruction"
+  description: >-
+    Lean formalization of the published version-three scope: the original tied-risk
+    model, first packing-cap results, dense comparison and stationary selector,
+    ordered-root frontier and first attaining cap on the stated real domain,
+    exact evaluation on named algebraic inputs, real optimizer recovery,
+    the original global degree-nine example, and
+    the fixed-positive-sparsity endpoint obstruction.
+  authors:
+    - "Minrui Xu"
+  responsible_maintainers:
+    - "Minrui Xu"
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07"]
+sources:
+  - title: "Coherence caps for tied ReLU reconstruction (version 3)"
+    authors: ["Minrui Xu"]
+    id: "https://doi.org/10.5281/zenodo.25299726"
+    type: "paper"
+    relationship: "formalizes"
+  - title: "MAIS-O4 candidate solution and version-three formalization update"
+    id: "https://github.com/Math-for-AI-Safety/MAIS/issues/63#issuecomment-7646512868"
+    type: "web discussion"
+    relationship: "background"
+related_formalizations:
+  - id: "https://github.com/nuodeng33/open-math-lean-studies/tree/7872cf88ca8bad9e78f7903d1fd2900c98c44d65/NeuralNetworkResearch/release/lean-2026-12-17/mais-o4-v3"
+    relationship: "adapts"
+    note: "The exact published v3 Lean 4.24 reproduction. This candidate is restricted to its published scope and uses the pinned Lean 4.37.1 port."
+status:
+  scope: >-
+    The statements mapped in the release SCOPE.md to MAISO4Main, O4V2Index,
+    and O4V2Global. Algebraic-input effectivity and separate ordered-field
+    assertions retain their own hypotheses. The audited global numerical
+    example is for three features in two dimensions, q=1/4 and c=1/2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex and Dot"
+      tool_setup: "Pinned Lean and Mathlib, zero-trust source replay"
+  notes: "AI assistance in research, implementation, and verification under author direction."
+fidelity:
+  divergences: >-
+    Symmetric congruence supplies signatures; this is not execution of both
+    huge sign tables or the literal Descartes sign-list procedure. The example
+    retains the original physical model and pencil branch conditions. The
+    endpoint limit is taken at fixed positive sparsity. Separately cited
+    phase-cell, planar grid, cap-approximation supplements, later curvature
+    research, and a general explicit phase diagram are outside the submitted
+    scope. Do not import Challenge placeholders into Solution.
+review:
+  status: "author-verified"
+  notes: >-
+    The pinned Lean 4.37.1 Challenge and Solution sources were elaborated and
+    all 17 selected Solution theorems reported only the standard three axioms.
+    Both exports were completed with the official Lean exporter. The full
+    Palomar mechanical preflight and Comparator judgment remain pending.
+    The zero sorry count applies to the Solution and its proof dependency
+    closure, not the deliberate Challenge placeholders.

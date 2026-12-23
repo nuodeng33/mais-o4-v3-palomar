@@ -1,0 +1,34 @@
+{
+  "challenge_module": "O4V3PalomarChallenge",
+  "solution_module": "O4V3PalomarSolution",
+  "theorem_names": [
+    "MAIS.O4.Rank.theorem1",
+    "MAIS.O4.Rank.attainment",
+    "MAIS.O4.Rank.proposition2",
+    "MAIS.O4.Dense.dense_side",
+    "MAIS.O4.Select.selector",
+    "MAIS.O4.V2.Assembly.theorem3",
+    "MAIS.O4.V2.Assembly.actual_size",
+    "MAIS.O4.V2.Exact.effective",
+    "MAIS.O4.V2.Recover.recover",
+    "MAIS.O4.V2.Recover.ordered_coordinate",
+    "MAIS.O4.V2.Pencil.physical_certified",
+    "MAIS.O4.Endpoint.fixed_density",
+    "MAIS.O4.Endpoint.no_finite_partition",
+    "MAIS.O4.Select.candidates_iff",
+    "MAIS.O4.Select.caps_iff",
+    "MAIS.O4.V2.Assembly.correct",
+    "MAIS.O4.V2.Recover.correct"
+  ],
+  "definition_names": [
+    "MAIS.O4.Select.candidates",
+    "MAIS.O4.Select.caps",
+    "MAIS.O4.V2.Assembly.table",
+    "MAIS.O4.V2.Recover.test"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,700 @@
+name = "MAISO4V3Palomar"
+version = "0.1.0"
+defaultTargets = ["O4V3PalomarSolution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+[[lean_lib]]
+name = "MAISClipping"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISHermiteQuery"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Active"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Admissible"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Algebraic"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Analytic"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Angle"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Balance"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Benchmark"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Binder"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Block"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Budget"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4CapBound"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4CapProgram"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Centering"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Central"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates6"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates7"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Certificates8"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Chart"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4ChartLimit"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4ChartWinner"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Coercive"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Compact"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4CompactChart"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Competitor"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4CompiledRisk"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Cone"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Contact"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Contributions"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Core"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Corners"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Cosine"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Curvature"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Decouple"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4DenseSide"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Digits"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Drop"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Envelope"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Expansion"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Expressions"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Fans0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Fans1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Fans2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Fans3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4FirstCap"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Fresh"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Gain"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Gradient"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4GramShift"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Leaf"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4LocalProgram"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4LocalValues"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Localization"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Low"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Lower"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Main"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4MatrixStress"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Mixed"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Moments"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4MomentsLimit"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4NullLine"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Opening"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Optimizer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Orientation"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Packing"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Pad"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Patch"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Path"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Pinning"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Polynomial"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Primitive"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Profile"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Quadratic"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Radix"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Rank"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Rates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Reduction"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Remainder"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4RowEfficiency"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Rows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4ScaleLimits"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4ScaledRows"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Score"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Selector"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4SimplexEncoder"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Single"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4SingleRow"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4SingletonGerm"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Slice"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Stationary"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4StationaryCandidates"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Strong"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Subdivision"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Support"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Tangent"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Three"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Tilt"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Trace"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Transfer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Trial"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4TrialIntegral"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Trim"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Truncated"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Universal"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Upper"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Winner"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISO4Witness"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricPolynomials"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISParametricSignature"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPolynomialBranches"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISPolynomialSigns"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISReLU"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISRealQuantifierElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISRealSignature"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISSparseUniform"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "MAISSymmetricElimination"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Arithmetic"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2ArithmeticEncoding"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Assembly"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Ball"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Bias"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CapBridge"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CapMargin"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CapSlice"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CapTails"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Center"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert0"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert1"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert2"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert3"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert4"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Cert5"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CertAnchor"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CertEntry"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CertLink"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CertScore"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2CertTree"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Choose"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Curves"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Dimension"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Eliminant"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Expansion"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Geometry"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Global"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Graphs"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Index"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Matrix"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Numerator"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Ordered"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Pencil"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2PencilRow"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Physical"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Power"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Producer"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Recovery"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Replay"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Scalar"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Search"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Strict"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Sublevel"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2Thresholds"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V2TraceAndCount"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V3PalomarSolution"
+srcDir = "proof"
+
+[[lean_lib]]
+name = "O4V3PalomarChallenge"
+srcDir = "statement"
