@@ -1,16 +1,19 @@
-name: O4 v3 Palomar mechanical preflight
+name: O4 v3 corrected immutable source mechanical preflight
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - 'palomar/o4-corrected-preflight-20261226'
 permissions:
   contents: read
 jobs:
   palomar-preflight:
+    if: ${{ github.event.created == true }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
     with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
+      repository: nuodeng33/mais-o4-v3-palomar
+      commit: 'aa9c30d69bf0f703fd1a21762cc0e1397a561b18'
       pipeline_commit: 66628c5302b279ce0f5c9ddc56ff5b31221f7fcc
-      request_id: o4v3pre00001
+      request_id: o4v3pre26126
       mode: full
       execution_profile: palomar-standard-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
