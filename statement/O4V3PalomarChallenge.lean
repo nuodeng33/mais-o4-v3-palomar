@@ -577,7 +577,7 @@ open Rank O4FirstCap
 variable {n m : ℕ}
 /-- Quadratic slack in the published recovery ball. -/
 def radius (q : ℝ) (W : Net n m) (b : X m) : ℝ :=
-  1 + 16*m/3 + (m:ℝ)*(1+16*m/3)^2 -
+  1 + 16*m / (Nat.cast (R := ℝ) (3 : ℕ)) + (m:ℝ)*(1+16*m / (Nat.cast (R := ℝ) (3 : ℕ)))^2 -
     q^2 * ((∑ i, ∑ r, (W r i)^2) + ∑ i, (b i)^2)
 end
 end MAIS.O4.V2

@@ -14,7 +14,7 @@ noncomputable section
 variable {n m : ℕ}
 
 def radius (q : ℝ) (W : Net n m) (b : X m) : ℝ :=
-  1 + 16*m/3 + (m:ℝ)*(1+16*m/3)^2 -
+  1 + 16*m / (Nat.cast (R := ℝ) (3 : ℕ)) + (m:ℝ)*(1+16*m / (Nat.cast (R := ℝ) (3 : ℕ)))^2 -
     q^2 * ((∑ i, ∑ r, (W r i)^2) + ∑ i, (b i)^2)
 
 theorem radius_bound {q : ℝ} (hq : 0 < q) (h1 : q < 1) (W : Net n m) (b : X m)
@@ -61,6 +61,12 @@ theorem attain_inner (n m : ℕ) {q c : ℝ} (hq : 0 < q) (hq' : q < 1) (hc : c 
     simp only [Function.comp_apply,clipBias]
     exact abs_le.mpr ⟨le_trans (by linarith) (le_max_left _ _),
       max_le (by linarith) (min_le_left _ _)⟩
+
+/-- The explicit natural cast is definitionally the same real numeral as in the published formula. -/
+theorem radius_cast_eq_original (q : ℝ) (W : Net n m) (b : X m) :
+    radius q W b = 1 + 16*m/3 + (m:ℝ)*(1+16*m/3)^2 -
+      q^2 * ((∑ i, ∑ r, (W r i)^2) + ∑ i, (b i)^2) := by rfl
+#print axioms radius_cast_eq_original
 
 #print axioms radius_bound
 #print axioms attain_inner
