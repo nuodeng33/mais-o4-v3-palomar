@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Rows
 
 @[expose] public section
@@ -82,8 +83,6 @@ theorem replace_column {W : Net n m} {i : Fin m} {u : X n} (hS : 0 ≤ S) (hu : 
   rw [swap_row ho hj b _ (t j) (Function.update_of_ne hj _ _)]
   exact ht j
 
-def optimum (S c : ℝ) (W : Net n m) (b : X m) : Prop :=
-  gramCap W c ∧ tiedRisk S W b = frontier m n S c
 
 theorem cap_lower {W : Net n m} (hcap : gramCap W c) (b : X m) :
     frontier m n S c ≤ tiedRisk S W b := by

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISRealSignature
 public import Mathlib.LinearAlgebra.Matrix.Transvection
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
@@ -20,47 +21,29 @@ open MAIS.RealSignature
 
 namespace MAIS.SymmetricElimination
 
-/-- The ordered entry search used when every diagonal entry vanishes. -/
-def indices (n : ℕ) : List (Fin n × Fin n) :=
-  (List.finRange n).flatMap fun i => (List.finRange n).map (i, ·)
 
 private theorem mem_indices {n : ℕ} (i j : Fin n) : (i, j) ∈ indices n := by
   apply List.mem_flatMap.mpr
   exact ⟨i, List.mem_finRange _, List.mem_map.mpr ⟨j, List.mem_finRange _, rfl⟩⟩
 
-/-- Move the chosen pivot index to the head of both dimensions. -/
-def movePivot {K : Type*} {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K)
-    (i : Fin (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) K :=
-  A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i)
 
-/-- Add basis vector `j` to basis vector `i` in a quadratic form. -/
-def addCoordinate {K : Type*} [CommRing K] {n : ℕ} (A : Matrix (Fin n) (Fin n) K)
-    (i j : Fin n) : Matrix (Fin n) (Fin n) K :=
-  (transvection j i 1).transpose * A * transvection j i 1
 
-/-- Select the next pivot by a fixed search order and move it to the head. -/
-def pivotMatrix {K : Type*} [CommRing K] [DecidableEq K] {n : ℕ}
-    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
-    Option (Matrix (Fin (n + 1)) (Fin (n + 1)) K) :=
-  match (List.finRange (n + 1)).find? (fun i => decide (A i i ≠ 0)) with
-  | some i => some (movePivot A i)
-  | none => ((indices (n + 1)).find? (fun ij => decide (A ij.1 ij.2 ≠ 0))).map
-      fun (i, j) => movePivot (addCoordinate A i j) i
 
-/-- The remaining matrix after eliminating a nonzero first diagonal entry. -/
-def schurComplement {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
-    (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) : Matrix (Fin n) (Fin n) K :=
-  fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0
 
-/-- Positive pivots contribute one, negative pivots contribute minus one.
-The recursion and all numerical operations are executable over the rationals. -/
-def matrixSignature {K : Type*} [Field K] [LinearOrder K] :
-    {n : ℕ} → Matrix (Fin n) (Fin n) K → ℤ
-  | 0, _ => 0
-  | _ + 1, A =>
-    match pivotMatrix A with
-    | none => 0
-    | some B => (sign (B 0 0) : ℤ) + matrixSignature (schurComplement B)
+
+/-- Ordinary explicit index zero is the original pivot permutation. -/
+theorem movePivot_explicitZero_eq_original {K : Type*} {n : ℕ}
+    (A : Matrix (Fin (n+1)) (Fin (n+1)) K) (i : Fin (n+1)) :
+    movePivot A i = A.submatrix (Equiv.swap 0 i) (Equiv.swap 0 i) := by
+  rfl
+
+/-- Ordinary explicit index zero is the original Schur complement. -/
+theorem schurComplement_explicitZero_eq_original {K : Type*} [Sub K] [Mul K] [Div K] {n : ℕ}
+    (A : Matrix (Fin (n+1)) (Fin (n+1)) K) :
+    schurComplement A = fun i j => A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0 := by
+  rfl
+#print axioms movePivot_explicitZero_eq_original
+#print axioms schurComplement_explicitZero_eq_original
 
 private theorem addCoordinate_map {K L : Type*} [Field K] [Field L] (f : K →+* L)
     {n : ℕ} (A : Matrix (Fin n) (Fin n) K) (i j : Fin n) :
@@ -101,7 +84,9 @@ private theorem schurComplement_map {K L : Type*} [Field K] [Field L]
     (f : K →+* L) {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) K) :
     schurComplement (A.map f) = (schurComplement A).map f := by
   ext i j
-  simp [schurComplement, map_div₀]
+  change f (A i.succ j.succ) - f (A i.succ 0) * f (A 0 j.succ) / f (A 0 0) =
+    f (A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0)
+  simp [map_div₀]
 
 /-- Exact arithmetic in a smaller coefficient field gives the same pivot
 choices and signature after an order-preserving embedding. -/
@@ -235,7 +220,7 @@ private theorem schurComplement_symm {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n
     (hA : A.IsSymm) : (schurComplement A).IsSymm := by
   apply Matrix.IsSymm.ext
   intro i j
-  simp only [schurComplement, hA.apply i.succ j.succ, hA.apply 0 i.succ,
+  simp only [schurComplement_explicitZero_eq_original, hA.apply i.succ j.succ, hA.apply 0 i.succ,
     hA.apply 0 j.succ, mul_comm]
 
 private def rowDot {n : ℕ} (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
@@ -266,7 +251,8 @@ private theorem quadratic_schur {n : ℕ} {A : Matrix (Fin (n + 1)) (Fin (n + 1)
     (schurComplement A).toBilin' y y =
       (∑ i : Fin n, ∑ j : Fin n, y i * A i.succ j.succ * y j) -
         (rowDot A y) ^ 2 / A 0 0 := by
-  simp only [Matrix.toBilin'_apply, schurComplement, mul_sub, sub_mul, Finset.sum_sub_distrib]
+  rw [Matrix.toBilin'_apply]
+  simp only [schurComplement_explicitZero_eq_original, mul_sub, sub_mul, Finset.sum_sub_distrib]
   congr 1
   simp only [rowDot_apply, _root_.sq, div_eq_mul_inv, Finset.mul_sum, Finset.sum_mul, hA.apply 0]
   apply Finset.sum_congr rfl

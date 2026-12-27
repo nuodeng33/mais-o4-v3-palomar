@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Balance
 
 @[expose] public section
@@ -12,15 +13,11 @@ noncomputable section
 open O4FirstCap Rank SparseUniform
 
 def va (a g b : ℝ) := 2*(a-1)/3+b+g/2-(a+2)*(b+g)^4/(12*a^3*g)
-def vg (a g b : ℝ) := (a-1)/2+b+2*g/3+J a*((b+g)^3/g-(b+g)^4/(4*g^2))
 def vb (a g b : ℝ) := a+2*b+g-1+J a*(b+g)^3/g
 
 def da (q a g b : ℝ) := q*(1-q)*(2*(a-1)/3+b)+q^2*va a g b
-def dg (q a g b : ℝ) := q*(1-q)*b^3/(3*g^2)+q^2*vg a g b
 def db (q a g b : ℝ) := 2*b*(1-q)^2+q*(1-q)*(a-1+2*b-b^2/g)+q^2*vb a g b
 
-def bb (q a g b : ℝ) := (1-q)^2+q*(1-q)*(1-b/g)+q^2*(1+3*J a*(b+g)^2/(2*g))
-def cc (q a g b : ℝ) := -q*(1-q)/(3*g)+q^2*J a*(b+g)/g
 def dd (q a g : ℝ) := q^2*J a/(4*g)
 
 theorem shift (q a g b r : ℝ) :
@@ -42,7 +39,6 @@ theorem scale_id (q a x : ℝ) (ha : 0 < a) :
   field_simp
   ring
 
-def slope (q : ℝ) := dg q (A q) (-A q) (B q)
 def ref (q : ℝ) := core q (A q) (-A q) (B q)
 
 theorem stationary : ∀ᶠ q in small, da q (A q) (-A q) (B q) = slope q ∧

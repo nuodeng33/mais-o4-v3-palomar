@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Replay
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
@@ -17,16 +18,6 @@ namespace MAIS.O4.V2.Pencil
 noncomputable section
 open Diamond
 
-def invH : Poly Unit :=
-  MvPolynomial.C (1287325906988305347235554668544/2141981367840117986058109459168457) * X ()^8 +
-  MvPolynomial.C (11833255122540692808784374420480/2141981367840117986058109459168457) * X ()^7 +
-  MvPolynomial.C (-394531082175704615261531275054080/2141981367840117986058109459168457) * X ()^6 +
-  MvPolynomial.C (-5504429546960445167019271349626368/2141981367840117986058109459168457) * X ()^5 +
-  MvPolynomial.C (-527380934370993436330581087762432/112735861465269367687268918903603) * X ()^4 +
-  MvPolynomial.C (14299338692158416705789966392333952/2141981367840117986058109459168457) * X ()^3 +
-  MvPolynomial.C (14026879264619064979580400605784192/2141981367840117986058109459168457) * X ()^2 +
-  MvPolynomial.C (19484048617288064691505672167925440/2141981367840117986058109459168457) * X ()^1 +
-  MvPolynomial.C (31900450044794867614710306488861376/2141981367840117986058109459168457)
 
 private def bez : Poly Unit :=
   MvPolynomial.C (6704822432230757016851847232/10709906839200589930290547295842285) * X ()^4 +
@@ -43,12 +34,6 @@ private theorem inv_id : HH * invH + equations 9 rhs () * bez = 1 := by
     invH,equations,rhs,bez]
   ring
 
-abbrev Face : Type := Poly Unit ⧸ relations 9 rhs
-def project : Poly Unit →ₐ[ℝ] Face := Ideal.Quotient.mkₐ ℝ (relations 9 rhs)
-def basis9 : Module.Basis (Fin 9) ℝ Face :=
-  (powerBasis rhs deg).reindex (finCongr (by simp))
-def rep : Face →ₐ[ℝ] Matrix (Fin 9) (Fin 9) ℝ := Algebra.leftMulMatrix basis9
-def alpha := - project (tests 0 true) * project invH
 
 private theorem inv_prod : project HH * project invH = 1 := by
   have hr : project (equations 9 rhs ()) = 0 :=
@@ -66,7 +51,6 @@ theorem factor (y : ℝ) :
   unfold alpha
   rw [mul_assoc,mul_comm (project invH),inv_prod,mul_one,sub_neg_eq_add]
 
-def characteristic := (rep alpha).charpoly
 
 theorem degree : characteristic.natDegree = 9 := by
   unfold characteristic
@@ -76,8 +60,6 @@ theorem degree : characteristic.natDegree = 9 := by
 section
 variable {F : Type} [CommRing F] [Algebra ℝ F] {k : ℕ}
 variable (r : F →ₐ[ℝ] Matrix (Fin k) (Fin k) ℝ)
-def volume (x : F) : ℝ := (r x).det
-def linearChar (x : F) : Polynomial ℝ := (r x).charpoly
 
 private theorem factor_unit {u v : F} (h : u*v = 1) : volume r u ≠ 0 := by
   unfold volume

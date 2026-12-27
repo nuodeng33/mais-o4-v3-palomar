@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Ball
 public import MAISO4Stationary
 public import O4V2Strict
@@ -14,10 +15,6 @@ namespace MAIS.O4.V2.Physical
 noncomputable section
 open Rank O4FirstCap
 variable {n m : ℕ}
-abbrev Pair (m : ℕ) := Fin m × Fin m
-abbrev Edge (m : ℕ) := {z : Pair m // z.1 < z.2}
-def tri (m : ℕ) : Finset (Pair m) := Finset.univ.filter (fun z => z.1 ≤ z.2)
-def T (m : ℕ) := m*(m+3)
 theorem tri_card (m : ℕ) : (tri m).card * 4 + m * 4 = 2*T m := by
   let f (i j : Fin m) : ℕ := if i ≤ j then 1 else 0
   have hf (i j : Fin m) : f i j + f j i = 1 + if i=j then 1 else 0 := by
@@ -38,12 +35,6 @@ theorem tri_card (m : ℕ) : (tri m).card * 4 + m * 4 = 2*T m := by
   unfold T
   nlinarith
 
-def R (q : ℝ) (p : Params n m) : ℝ := radius q (Matrix.of p.1) p.2
-def G (p : Params n m) (i j : Fin m) : ℝ := (Matrix.transpose p.1 * Matrix.of p.1) i j
-def D (p : Params n m) : ℝ := (∏ z ∈ tri m, G p z.1 z.2) * ∏ i, G p i i
-def J (p : Params n m) : ℝ := (∑ i, ∑ r, (p.1 r i)^(T m+8)) + ∑ i, (p.2 i)^(T m+8)
-def F (h : ℝ) (z : Edge m) (p : Params n m) : ℝ :=
-  h * G p z.val.1 z.val.1 * G p z.val.2 z.val.2 - (G p z.val.1 z.val.2)^2
 
 theorem RC (q : ℝ) : Continuous (R (n:=n) (m:=m) q) := by
   unfold R radius; simp only [Matrix.of_apply]; fun_prop

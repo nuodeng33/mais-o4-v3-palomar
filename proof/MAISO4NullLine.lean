@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Rank
 
 @[expose] public section
@@ -15,9 +16,6 @@ variable {n m : ℕ} {S c : ℝ}
 
 
 
-def nullLine (W : Net n m) (z : X m) : Prop :=
-  W.mulVec z = 0 ∧ (∑ i, z i ^ 2) = 1 ∧
-    ∀ x : X m, W.mulVec x = 0 → ∃ a : ℝ, ∀ i, x i = a * z i
 
 theorem unit_kernel {W : Net n m} (hm : m = n+1) (hr : W.rank = n) :
     ∃ z : X m, nullLine W z := by

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -24,10 +25,6 @@ namespace MAIS.SparseUniform
 
 noncomputable section
 
-/-- The sparse-uniform law, with Lebesgue mass one on the closed unit interval. -/
-def coordinateLaw (s : ℝ) : Measure ℝ :=
-  ENNReal.ofReal s • Measure.dirac 0 +
-    ENNReal.ofReal (1 - s) • (volume.restrict (Icc 0 1))
 
 theorem coordinateLaw_probability {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
     IsProbabilityMeasure (coordinateLaw s) := by
@@ -71,9 +68,6 @@ theorem integral_coordinateLaw {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1)
     ENNReal.toReal_ofReal hs, ENNReal.toReal_ofReal (sub_nonneg.mpr hs')]
   rfl
 
-/-- The product law of the input coordinates. -/
-def inputLaw (m : ℕ) (s : ℝ) : Measure (Fin m → ℝ) :=
-  Measure.pi fun _ => coordinateLaw s
 
 theorem inputLaw_probability (m : ℕ) {s : ℝ} (hs : 0 ≤ s) (hs' : s ≤ 1) :
     IsProbabilityMeasure (inputLaw m s) := by

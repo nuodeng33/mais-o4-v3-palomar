@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Pencil
 
 @[expose] public section
@@ -13,20 +14,7 @@ namespace MAIS.O4.V2.Pencil
 noncomputable section
 open Diamond
 
-def rhs (_ : Unit) : Poly Unit := MvPolynomial.C (1/64) *
-  (MvPolynomial.C (-576)*X ()^8 + MvPolynomial.C 19712 * X ()^7 +
-   MvPolynomial.C 269760 * X ()^6 + MvPolynomial.C 450384 * X ()^5 +
-   MvPolynomial.C (-745520)*X ()^4 + MvPolynomial.C (-493120)*X ()^3 +
-   MvPolynomial.C (-1029000)*X ()^2 + MvPolynomial.C (-1423805)*X () +
-   MvPolynomial.C 26515)
 
-theorem deg (i : Unit) : (rhs i).totalDegree < 9 := by
-  unfold rhs
-  refine lt_of_le_of_lt (totalDegree_mul _ _) ?_
-  rw [totalDegree_C,zero_add]
-  repeat' first | apply lt_of_le_of_lt (totalDegree_add _ _); apply max_lt
-                | apply lt_of_le_of_lt (totalDegree_mul _ _); rw [totalDegree_C,zero_add]
-  all_goals norm_num [totalDegree_X_pow,totalDegree_X]
 
 theorem order : Module.finrank ℝ (Poly Unit ⧸ relations 9 rhs) = 9 := by
   simpa using dimension rhs deg
@@ -39,16 +27,8 @@ theorem root (x : Unit → ℝ) :
   · intro h; linarith only [h ()]
   · intro h i; cases i; linarith only [h]
 
-def HH : Poly Unit := MvPolynomial.C (-1/960)*X ()^5 + MvPolynomial.C (43/192)*X ()^3 +
-    MvPolynomial.C (41/64)*X ()^2 + MvPolynomial.C (307/1536)*X () + MvPolynomial.C (1/16)
 
-def CC : Poly Unit := MvPolynomial.C (1/1920)*X ()^5 + MvPolynomial.C (1/128)*X ()^4 +
-    MvPolynomial.C (-7/384)*X ()^3 + MvPolynomial.C (1/64)*X ()^2 +
-    MvPolynomial.C (365/3072)*X () + MvPolynomial.C (211/3072)
 
-def tests (y : ℝ) : Bool → Poly Unit
-  | false => X () * (MvPolynomial.C (1/2) - X ())
-  | true => MvPolynomial.C (y-1/4) * HH + MvPolynomial.C 3 * CC ^ 2
 
 theorem signs (y : ℝ) (x : Unit → ℝ) :
     Trace.pattern (tests y) x = (fun _ => (1:SignType)) ↔
@@ -63,7 +43,6 @@ theorem signs (y : ℝ) (x : Unit → ℝ) :
   have h : ¬ (x () < 0 ∧ (1:ℝ)/2 - x () < 0) := by rintro ⟨h,h'⟩; linarith
   simp only [h,or_false]
 
-def count (y : ℝ) : ℚ := Trace.count (powerBasis rhs deg) (tests y) (fun _ => 1)
 
 theorem exact_count {b : ℝ} (hb : b ∈ Ioo (0:ℝ) (1/2)) (hn : N b = 0) (y : ℝ) :
     count y = if 1/4 - 3*C b^2/H b < y then 1 else 0 := by

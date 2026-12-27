@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4DenseSide
 public import MAISO4Selector
 public import MAISO4Contributions
@@ -17,12 +18,6 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-/-- Even the values at partition endpoints need not agree with the branch.
-Only analyticity at the right endpoint and interior equality are required. -/
-def Partition (f : ℝ → ℝ) : Prop :=
-  ∃ n : ℕ, 0 < n ∧ ∃ a : Fin (n+1) → ℝ, StrictMono a ∧ a 0 = 0 ∧ a (Fin.last n) = 1 ∧
-    ∀ i : Fin n, ∃ g : ℝ → ℝ, AnalyticAt ℝ g (a i.succ) ∧
-      EqOn f g (Ioo (a i.castSucc) (a i.succ))
 
 theorem Partition.extends_right {f : ℝ → ℝ} (h : Partition f) : Extension f := by
   obtain ⟨n,hn,a,ha,_,hr,hg⟩ := h

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Numerator
 public import O4V2Thresholds
 
@@ -18,16 +19,8 @@ noncomputable section
 open Physical QR Decision Cells Rank O4FirstCap
 variable {n m : ℕ} {q h y δ : ℝ}
 
-abbrev β := Option Inputs
-abbrev κ := Option β
-def a (m : ℕ) := T m + 7
-def b (m : ℕ) := 2*T m + 3
 
-def weights (m : ℕ) : κ → Expr β
-  | none => .inv (.polynomial (C ((a m : ℚ)+1) * X none ^ b m))
-  | some i => .polynomial (X i)
 
-def atδ (q h y δ : ℝ) : β → ℝ := fun i => Option.elim i δ (input q h y)
 def θ (m : ℕ) (q h y δ : ℝ) : κ → ℝ := fun i => Expr.eval (atδ q h y δ) (weights m i)
 def Q : K κ := X (.some (.some (.some false)))
 def H : K κ := X (.some (.some (.some true)))
@@ -54,10 +47,7 @@ theorem diff_small {ι : Type} (p : P κ ι) (i : ι) {a : ℕ} (hd : p.totalDeg
   have ha : wt v ≤ a := (le_totalDegree hv).trans hd
   exact (totalDegree_monomial_le _ _).trans (show wt (v-head 1 i) ≤ a-1 by omega)
 
-abbrev Chart (n m : ℕ) := Leaf κ (Coord n m)
 
-def equation (c : Chart n m) (i : Coord n m) : P κ (Coord n m) :=
-  C (X none) * pderiv i c.body
 
 theorem small (c : Chart n m) (hc : c.body.totalDegree ≤ T m + 6) (i : Coord n m) :
     (equation c i).totalDegree < a m := by
@@ -180,7 +170,7 @@ theorem correct (hn : 0 < n) (hm : n ≤ m) :
   exact eventually_congr (eventually_mem_nhdsWithin.mono fun _ hd => gather_spec _ hq hq' hd)
 
 theorem theorem3 (hn : 2 ≤ n) (hm : n < m) (hq : 0 < q) (hq' : q < 1) :
-    let t := table n m (by omega)
+    let t := table n m (Nat.zero_lt_of_lt hm)
     Correct n m t ∧
     (∀ c ∈ Icc (0:ℝ) 1, IsLeast (↑(losses t n m q c) : Set ℝ) (frontier m n (1-q) c)) ∧
     ∃ L h, IsLeast (↑(losses t n m q 1) : Set ℝ) L ∧ L = frontier m n (1-q) 1 ∧

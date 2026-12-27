@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Core
 
 @[expose] public section
@@ -13,11 +14,6 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-def cx (q x : ℝ) := q*(x/2+1/3)+q^2*(x^4/24-x^3/6+x^2/4-x/6-5/24)
-def hx (q x : ℝ) := x^2+q*(x^3/3-x^2+x+1/3)+q^2*(-x^4/12+x^2/2-2*x/3-1/4)
-def dc (q x : ℝ) := q/2+q^2*(x^3/6-x^2/2+x/2-1/6)
-def dh (q x : ℝ) := 2*x+q*(x^2-2*x+1)+q^2*(-x^3/3+x-2/3)
-def stat (q x : ℝ) := 2*dc q x*hx q x-dh q x*cx q x
 
 def edge (q : ℝ) := (1-q)*(q^14+q^13-q^12-6*q^11-15*q^10+15*q^9+37*q^8-
     44*q^7-43*q^6+33*q^5+27*q^4-18*q^3+q^2+67*q-43)/72
@@ -47,8 +43,6 @@ theorem root_exists : ∀ᶠ q in 𝓝[>] (0:ℝ), ∃ x : ℝ, 0 < x ∧ x < q^
     hc.continuousOn (show 0 ∈ Icc (stat q (q^2)) (stat q 0) from ⟨hn.le,hp.le⟩)
   exact ⟨x,hl.lt_of_ne (by rintro rfl; linarith),hr.lt_of_ne (by rintro rfl; linarith),h⟩
 
-def root (q : ℝ) := if h : ∃ x : ℝ, 0 < x ∧ x < q^2 ∧ stat q x = 0 then
-    Classical.choose h else 0
 
 theorem root_spec : ∀ᶠ q in 𝓝[>] (0:ℝ),
     0 < root q ∧ root q < q^2 ∧ stat q (root q) = 0 := by
@@ -56,7 +50,6 @@ theorem root_spec : ∀ᶠ q in 𝓝[>] (0:ℝ),
   rw [root,dif_pos h]
   exact Classical.choose_spec h
 
-abbrev small := 𝓝[>] (0:ℝ)
 theorem tend_q : Tendsto (fun q : ℝ => q) small (𝓝 0) := nhdsWithin_le_nhds
 
 theorem root_limit : Tendsto root small (𝓝 0) := by
@@ -96,8 +89,6 @@ theorem hx_limit : Tendsto (fun q => hx q (root q)/q) small (𝓝 (1/3)) := by
   field_simp
   ring
 
-def A (q : ℝ) := cx q (root q)/hx q (root q)
-def B (q : ℝ) := A q * root q
 
 theorem A_limit : Tendsto A small (𝓝 1) := by
   have ht := cx_limit.div hx_limit (by norm_num)

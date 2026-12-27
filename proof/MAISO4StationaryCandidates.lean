@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4LocalProgram
 public import MAISO4MatrixStress
 
@@ -50,9 +51,6 @@ theorem local_stationary (hS : 0 ≤ S) (hu : S ≤ 1)
   change B = 0
   linarith [hm.hasDerivAt_eq_zero hf]
 
-def stressEq (S : ℝ) (W : Net n m) (b : X m) : Prop :=
-  W * (stress S W b + (stress S W b).transpose) = 0 ∧
-    ∀ j, (∫ x, residue W b j x ∂inputLaw m S) = 0
 
 theorem stress_at_local (hS : 0 ≤ S) (hu : S ≤ 1)
     {W : Net n m} {b : X m} (h : IsLocalMin (cost S) (pack W b)) : stressEq S W b := by

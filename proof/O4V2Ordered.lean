@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Sublevel
 
 @[expose] public section
@@ -16,11 +17,7 @@ open O4FirstCap Rank Set Select
 
 variable {ι : Type} {n m : ℕ}
 
-def grid (t : SignTree (Option ι) Bool) (x : ι → ℝ) (l u : ℝ) : Finset ℝ :=
-  insert l (insert u ((testRoots t x).filter (fun z => z ∈ Icc l u)))
 
-def accepted (t : SignTree (Option ι) Bool) (x : ι → ℝ) (l u : ℝ) : Finset ℝ :=
-  (grid t x l u).filter (fun z => t.run (fun i => Option.elim i z x) = true)
 
 theorem mem_grid {t : SignTree (Option ι) Bool} {x : ι → ℝ} {l u z : ℝ} (h : l ≤ u)
     (hz : z ∈ grid t x l u) : z ∈ Icc l u := by
@@ -54,14 +51,7 @@ theorem least_grid (t : SignTree (Option ι) Bool) (x : ι → ℝ) {l u a : ℝ
     obtain ⟨hg,ht⟩ := Finset.mem_filter.mp hb
     exact ha.2 ⟨mem_grid (hal.trans hau) hg,ht⟩
 
-def swap : Inputs → Inputs
-  | none => some true
-  | some true => none
-  | some false => some false
 
-def other : Table → Table
-  | .leaf b => .leaf b
-  | .test p next => .test (MvPolynomial.rename swap p) (fun s => other (next s))
 
 theorem other_run (t : Table) (q h y : ℝ) :
     (other t).run (input q y h) = t.run (input q h y) := by
@@ -73,11 +63,7 @@ theorem other_run (t : Table) (q h y : ℝ) :
   | test p next ih =>
     rw [other, SignTree.run_test,SignTree.run_test,MvPolynomial.aeval_rename,he,ih]
 
-def losses (t : Table) (n m : ℕ) (q c : ℝ) : Finset ℝ :=
-  accepted t (pair q (c^2)) 0 (((m-n : ℕ) : ℝ) * variance (1-q))
 
-def squares (t : Table) (q y : ℝ) : Finset ℝ :=
-  accepted (other t) (pair q y) 0 1
 
 #print axioms least_grid
 #print axioms other_run

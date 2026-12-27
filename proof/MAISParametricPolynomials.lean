@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISPolynomialBranches
 public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.Tactic.LinearCombination
@@ -23,11 +24,7 @@ namespace MAIS.ParametricPolynomials
 
 noncomputable section
 
-abbrev Coefficients (ι : Type*) := List (Expr ι)
 
-def specialize {ι : Type*} (x : ι → ℝ) : Coefficients ι → ℝ[X]
-  | [] => 0
-  | h :: t => C (h.eval x) + X * specialize x t
 
 @[simp] theorem specialize_nil {ι : Type*} (x : ι → ℝ) :
     specialize x [] = 0 := rfl

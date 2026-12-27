@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Compact
 public import Mathlib.Analysis.Analytic.Basic
 
@@ -13,13 +14,10 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-def P (q : ℝ) : ℝ → ℝ := frontier 3 2 (1-q)
 
 def Expansion (f : ℝ → ℝ) (C k d : ℝ) : Prop :=
   Tendsto (fun t : ℝ => (f (1-t^2)-C-k*t^2)/t^3) (𝓝[>] 0) (𝓝 d)
 
-def Extension (f : ℝ → ℝ) : Prop :=
-  ∃ g : ℝ → ℝ, AnalyticAt ℝ g 1 ∧ f =ᶠ[𝓝[<] (1:ℝ)] g
 
 variable {f g : ℝ → ℝ} {C C' k k' d d' : ℝ}
 

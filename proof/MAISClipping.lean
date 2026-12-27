@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISReLU
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -27,7 +28,6 @@ namespace MAIS
 
 noncomputable section
 
-def variance (s : ℝ) : ℝ := (1 - s) * (1 + 3 * s) / 12
 
 def pairExpectation (s : ℝ) (f : ℝ → ℝ → ℝ) : ℝ :=
   s ^ 2 * f 0 0 +

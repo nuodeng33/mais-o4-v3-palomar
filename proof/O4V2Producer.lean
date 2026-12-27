@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISParametricSignature
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import O4V2Power
@@ -120,7 +121,6 @@ def reduce (r : MvPolynomial ι S) : MvPolynomial ι S :=
 
 variable (v : S →+* ℝ)
 
-def specialized : ι → Poly ι := fun i => MvPolynomial.map v (p i)
 
 include hd in
 theorem deg (i : ι) : (specialized p v i).totalDegree < a :=
@@ -256,12 +256,9 @@ noncomputable section
 open Diamond
 variable {ι J κ β : Type} {a : ℕ}
 
-abbrev K (κ : Type) := MvPolynomial κ ℚ
-abbrev P (κ ι : Type) := MvPolynomial ι (K κ)
 
 variable (w : κ → Expr β)
 
-def setting (x : β → ℝ) : K κ →+* ℝ := (aeval (fun i => Expr.eval x (w i))).toRingHom
 
 theorem represent (u : K κ) : ∃ e : Expr β, ∀ x, Expr.eval x e = setting w x u := by
   induction u using MvPolynomial.induction_on with

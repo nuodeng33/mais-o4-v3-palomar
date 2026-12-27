@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Graphs
 public import O4V2Arithmetic
 public meta import O4V2Arithmetic
@@ -17,29 +18,11 @@ open Filter Set Polynomial SignType
 open MAIS.PolynomialBranches
 namespace MAIS.O4.V2.Exact
 
-inductive Gate (ι : Type) where
-  | lit (b : Bool)
-  | pos (p : T ι)
-  | zero (p : T ι)
-  | both (g h : Gate ι)
-  | alt (g h : Gate ι)
 
 namespace Gate
 variable {ι κ : Type}
 
-def sub (v : ι → T κ) : Gate ι → Gate κ
-  | .lit b => .lit b
-  | .pos p => .pos (p.sub v)
-  | .zero p => .zero (p.sub v)
-  | .both g h => .both (g.sub v) (h.sub v)
-  | .alt g h => .alt (g.sub v) (h.sub v)
 
-def Holds (x : ι → ℝ) : Gate ι → Prop
-  | .lit b => b = true
-  | .pos p => 0 < p.val x
-  | .zero p => p.val x = 0
-  | .both g h => g.Holds x ∧ h.Holds x
-  | .alt g h => g.Holds x ∨ h.Holds x
 
 theorem sub_spec (g : Gate ι) (v : ι → T κ) (x : κ → ℝ) :
     (g.sub v).Holds x ↔ g.Holds (fun i => (v i).val x) := by
@@ -60,12 +43,6 @@ theorem path (t : SignTree ι Bool) :
     · simp [h]
     · simp only [h,h.ne',h.not_gt,sign_eq_one_iff.mpr h,false_and,or_false,true_and]
 
-def check (P : U) (pool : List U) (l u : ℚ) : Gate Unit → Bool
-  | .lit b => b
-  | .pos p => p.positive l u
-  | .zero p => pool.any fun w => p.equal (.mul P w)
-  | .both g h => g.check P pool l u && h.check P pool l u
-  | .alt g h => g.check P pool l u || h.check P pool l u
 
 theorem sound (g : Gate Unit) {P : U} {pool : List U} {l u : ℚ} {t : ℝ}
     (hr : P.real t = 0) (ht : t ∈ Icc (l:ℝ) (u:ℝ)) (h : g.check P pool l u = true) :
@@ -174,7 +151,6 @@ theorem cross {t : ℝ} (ht : IsAlgebraic ℚ t) {P : U} (hp : P.poly = minpoly 
   rw [he,he,hg,eval_mul,eval_mul,eval_sub,eval_sub,eval_X,eval_X,eval_C,eval_C,mul_mul_mul_comm]
   exact mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (sub_neg.mpr hl) (sub_pos.mpr hu)) h
 
-def bracket (P : U) (l u : ℚ) := decide (l < u ∧ P.rat l * P.rat u < 0)
 
 theorem bracket_spec (P : U) (l u : ℚ) :
     bracket P l u = true ↔ (l:ℝ) < (u:ℝ) ∧ P.real l * P.real u < 0 := by
@@ -206,13 +182,7 @@ open Filter Set Polynomial
 open MAIS.PolynomialBranches
 namespace MAIS.O4.V2.Exact
 
-structure Name where
-  p : U
-  l : ℚ
-  u : ℚ
 
-def Name.rep (N : Name) (x : ℝ) := ∀ z : ℝ,
-  (N.p.real z = 0 ∧ (N.l : ℝ) < z ∧ z < (N.u : ℝ)) ↔ z = x
 
 theorem named {x : ℝ} (hx : IsAlgebraic ℚ x) : ∃ N : Name, N.rep x := by
   obtain ⟨p,hp⟩ := T.from_poly (minpoly ℚ x)
@@ -232,9 +202,6 @@ theorem named {x : ℝ} (hx : IsAlgebraic ℚ x) : ∃ N : Name, N.rep x := by
   · rintro rfl
     exact ⟨by rw [hp,minpoly.aeval],hl',hu⟩
 
-def Name.test (N : Name) (i : Inputs) : Gate Inputs :=
-  .both (.zero (N.p.sub fun _ => .var i))
-    (.both (.pos (.add (.var i) (.lit (-N.l)))) (.pos (.add (.lit N.u) (.mul (.lit (-1)) (.var i)))))
 
 theorem Name.test_iff {N : Name} {v : ℝ} (hn : N.rep v) (i : Inputs) (x : Inputs → ℝ) :
     (N.test i).Holds x ↔ x i = v := by
@@ -242,33 +209,9 @@ theorem Name.test_iff {N : Name} {v : ℝ} (hn : N.rep v) (i : Inputs) (x : Inpu
   simp only [test,Gate.Holds,T.sub_val,T.val,T.real,Rat.cast_neg,Rat.cast_one,neg_one_mul,
     ← sub_eq_add_neg,sub_pos]
 
-structure Cert where
-  P : U
-  l : ℚ
-  u : ℚ
-  q : U
-  c : U
-  z : U
-  pool : List U
-open Lean Elab Command in
-run_cmd do
-  withScope (fun sc => { sc with isPublic := false }) do
-    unless ← Mathlib.Deriving.Encodable.mkEncodableInstance #[``Cert] do
-      throwError "Official Encodable handler did not apply to the original Cert"
 
-@[no_expose] instance encodableCert : Encodable Cert := instEncodableCert
 
-def Cert.v (w : Cert) : Inputs → U
-  | some false => w.q
-  | some true => w.c
-  | none => w.z
 
-def Cert.denotes (w : Cert) (z : ℝ) : Prop :=
-  (∃ t ∈ Icc (w.l:ℝ) (w.u:ℝ), w.P.real t = 0) ∧
-  ∀ t ∈ Icc (w.l:ℝ) (w.u:ℝ), w.P.real t = 0 → w.z.real t = z
-
-def Cert.check (g : Gate Inputs) (w : Cert) : Bool :=
-  bracket w.P w.l w.u && (g.sub w.v).check w.P w.pool w.l w.u
 
 theorem Cert.sound (g : Gate Inputs) {z : ℝ} (hg : ∀ x, g.Holds x → x none = z)
     (w : Cert) (hw : w.check g = true) : w.denotes z := by
@@ -292,12 +235,7 @@ theorem Cert.complete (g : Gate Inputs) (x : Inputs → ℝ)
   rw [check,he,Bool.and_eq_true_iff]
   exact ⟨(bracket_spec P l u).mpr ⟨hl.trans hu,hc.2 hl hu⟩,hc.1 l u rfl ws (fun _ h => h)⟩
 
-def attempt (g : Gate Inputs) (k : ℕ) : Option Cert :=
-  (Encodable.decode k).filter (Cert.check g)
 
-def search (g : Gate Inputs) : ℕ → Option Cert
-  | 0 => none
-  | k+1 => (search g k).or (attempt g k)
 
 theorem verified (g : Gate Inputs) {w : Cert} {k : ℕ} (h : search g k = some w) :
     w.check g = true := by
@@ -328,14 +266,8 @@ theorem terminates (g : Gate Inputs) (hc : ∃ w : Cert, w.check g = true) :
     obtain ⟨v,hv⟩ := ih
     exact ⟨v,by rw [search,hv]; rfl⟩
 
-def query (g : Gate Inputs) (Q C : Name) : Gate Inputs :=
-  .both (Q.test (some false)) (.both (C.test (some true)) g)
 
-def run (g : Gate Inputs) (Q C : Name) (k : ℕ) := search (query g Q C) k
 
-def Computes (g : Gate Inputs) (Q C : Name) (z : ℝ) : Prop :=
-  (∃ N : ℕ, ∀ k ≥ N, ∃ w, run g Q C k = some w) ∧
-  (∀ k w, run g Q C k = some w → w.denotes z)
 
 theorem machine {g : Gate Inputs} {t : Table} (hg : ∀ x, g.Holds x ↔ t.run x = true)
     {q c z : ℝ} {Q C : Name} (hQ : Q.rep q) (hC : C.rep c)

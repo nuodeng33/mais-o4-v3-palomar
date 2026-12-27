@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISParametricElimination
 public import Mathlib.Algebra.MvPolynomial.Rename
 public import Mathlib.Algebra.MvPolynomial.Equiv
@@ -23,9 +24,6 @@ namespace MAIS.RealQuantifierElimination
 
 noncomputable section
 
-def tests {ι : Type*} : SignTree ι Bool → List (MvPolynomial ι ℚ)
-  | .leaf _ => []
-  | .test p next => p :: (tests (next (-1)) ++ tests (next 0) ++ tests (next 1))
 
 private theorem mem_tests_branch {ι : Type*} (p : MvPolynomial ι ℚ) (next : SignType → SignTree ι Bool)
     (s : SignType) {q : MvPolynomial ι ℚ}
@@ -62,9 +60,6 @@ private theorem indexedSigns_agrees {ι : Type*} (l : List (MvPolynomial ι ℚ)
   classical
   simp only [indexedSigns, dif_pos h, List.idxOf_get]
 
-def splitPolynomial {ι : Type*} (p : MvPolynomial (Option ι) ℚ) : Coefficients ι :=
-  let q := MvPolynomial.optionEquivLeft ℚ ι p
-  List.ofFn fun i : Fin (q.natDegree + 1) => Expr.polynomial (q.coeff i.val)
 
 theorem specialize_splitPolynomial {ι : Type*} (x : ι → ℝ)
     (p : MvPolynomial (Option ι) ℚ) :
@@ -120,12 +115,6 @@ theorem project_correct {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι →
   rw [hs, runWithSigns_agrees t _ (fun i => Option.elim i y x)
     (fun p hp => indexedSigns_agrees (tests t) s p hp)]
 
-/-- Once the parameters are fixed, the sign tests determine a finite
-list of real algebraic root tests in the last variable. Zero tests have
-an empty root list and keep their constant truth value. -/
-def testRoots {ι : Type*} (t : SignTree (Option ι) Bool) (x : ι → ℝ) : Finset ℝ := by
-  classical
-  exact (tests t).toFinset.biUnion fun p => (specialize x (splitPolynomial p)).roots.toFinset
 
 private theorem polynomial_sign_eventually_eq (p : ℝ[X]) {z : ℝ}
     (hz : z ∉ p.roots.toFinset) : ∀ᶠ y in 𝓝 z, sign (p.eval y) = sign (p.eval z) := by

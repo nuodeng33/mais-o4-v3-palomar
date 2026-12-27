@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import Mathlib.Data.Real.Basic
 
 @[expose] public section
@@ -8,7 +9,5 @@ public import Mathlib.Data.Real.Basic
 
 namespace MAIS
 
-/-- The ReLU activation on the real line. -/
-noncomputable def relu (x : ℝ) : ℝ := max 0 x
 
 end MAIS

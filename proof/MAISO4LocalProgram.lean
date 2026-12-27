@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4CompiledRisk
 public import MAISO4Binder
 public import MAISO4Compact
@@ -19,13 +20,9 @@ variable {ι : Type} {m n : ℕ}
 
 open O4FirstCap Rank
 
-abbrev V (n m : ℕ) := (Fin n × Fin m) ⊕ Fin m
 
-def matrix (v : V n m → ℝ) : Net n m := fun i j => v (.inl (i,j))
-def bias (v : V n m → ℝ) : X m := fun j => v (.inr j)
 def pack (W : Net n m) (b : X m) : V n m → ℝ := Sum.elim (fun k => W k.1 k.2) b
 
-def cost (s : ℝ) (v : V n m → ℝ) := tiedRisk s (matrix v) (bias v)
 
 def program (s : E ι) (v : V n m → E ι) : E ι :=
   E.loss s (fun i j => v (.inl (i,j))) (fun j => v (.inr j))

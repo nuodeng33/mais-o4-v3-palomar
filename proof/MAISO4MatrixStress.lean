@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Stationary
 
 @[expose] public section
@@ -17,8 +18,6 @@ variable {n m : ℕ} {S c : ℝ}
 
 
 
-def stress (S : ℝ) (W : Net n m) (b : X m) : Net m m :=
-  fun i j => ∫ x, residue W b i x * x j ∂inputLaw m S
 
 def kick (W : Net n m) (r : Fin n) (k : Fin m) (t : ℝ) : Net n m :=
   fun a i => W a i + if a=r then (if i=k then t else 0) else 0

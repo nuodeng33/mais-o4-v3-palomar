@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Profile
 
 @[expose] public section
@@ -42,8 +43,6 @@ theorem pos_contact (q c b : ℝ) (hz : 0 ≤ z) (he : g+t = -2*z) :
   change _ ≤ mean q p
   linarith only [h₁]
 
-def tailLoss (q : ℝ) :=
-  (1-q)*pos2 q (-1) (-1) (offset q)+q/4*(offset q-q)^2
 
 theorem tail_upper (hq : 0 < q) (hu : q < 1) :
     tailLoss q ≤ q^3/4 := by

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Trim
 
 @[expose] public section
@@ -17,13 +18,11 @@ variable {n m : ℕ} {S c : ℝ}
 
 
 
-abbrev Params (n m : ℕ) := (Fin n → X m) × X m
 
 def box (S : ℝ) (n m : ℕ) : Set (Params n m) :=
   Icc ((fun _ _ => -K S),fun _ => -((m:ℝ)*K S))
       ((fun _ _ => K S),fun _ => 1+(m:ℝ)*K S)
 
-def objective (S : ℝ) (p : Params n m) : ℝ := tiedRisk S (n := n) p.1 p.2
 
 theorem compact_reduction (hS : 0 ≤ S) (hu : S < 1) (hc : 0 ≤ c) (hc' : c ≤ 1)
     (W : Net n m) (b : X m) (hcap : gramCap W c) :
@@ -82,8 +81,6 @@ theorem attainment (n m : ℕ) (hS : 0 ≤ S) (hu : S < 1) (hc : 0 ≤ c) (hc' :
   obtain ⟨p,_,h,e⟩ := attain_box n m hS hu hc hc'
   exact ⟨p.1,p.2,h,e⟩
 
-def meeting (m n : ℕ) (S : ℝ) : Set ℝ :=
-  {d | d ∈ Icc (0 : ℝ) 1 ∧ frontier m n S d = frontier m n S 1}
 
 theorem critical_exists (hm : n ≤ m) (hS : 0 ≤ S) (hu : S < 1) :
     ∃ d : ℝ, IsLeast (meeting m n S) d := by

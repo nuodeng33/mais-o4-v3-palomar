@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Recovery
 
 @[expose] public section
@@ -14,7 +15,6 @@ namespace MAIS.O4.V2.Recover
 noncomputable section
 open Physical QR Rank O4FirstCap Select
 variable {n m d : ℕ} {q h y : ℝ}
-abbrev Info (n m : ℕ) := Coord n m ⊕ Inputs
 abbrev Vars (n m : ℕ) := Coord n m ⊕ Option (Info n m)
 
 def chart : Select.V n m → E (Vars n m)
@@ -39,8 +39,6 @@ theorem rad_val {ι : Type} (x : ι → ℝ) (q : E ι) (v : Select.V n m → E 
   simp [rad,radius,Select.matrix,bias]
 
 variable (e : Coord n m ≃ Fin d) (i : Coord n m)
-def prefixData (x : V n m) (q h y : ℝ) : Info n m → ℝ :=
-  Sum.elim (fun j => if (e j).val < (e i).val then x j else 0) (input q h y)
 
 def part : Formula (Option (Info n m)) := someTuple (A:=Coord n m) <|
   let Q : E (Vars n m) := .var (.inr (some (.inr (some false))))
@@ -85,7 +83,6 @@ theorem correct (x : V n m) (a : ℝ) (hq : 0 < q) (hq' : q < 1) (hh : 0 ≤ h) 
     simp [hj,hj',prefixData]
   · simp [hj,Formula.Holds]
 
-def M (m : ℕ) (q : ℝ) := Real.sqrt ((1+16*(m:ℝ)/3 + (m:ℝ)*(1+16*m/3)^2)/q^2)
 
 theorem bounded (w : V n m) (hq : 0 < q) (hw : 0 ≤ R q (ofChart w)) :
     w i ∈ Icc (-M m q) (M m q) := by

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4CapProgram
 public import MAISO4StationaryCandidates
 public import MAISO4Algebraic
@@ -48,9 +49,6 @@ theorem cap_algebraic (n m : ℕ) (ha : IsAlgebraic ℚ s) (hb : IsAlgebraic ℚ
   algebraic_finiteValues (critical n m (some false) none (some true)).eliminate
     (fun i : Bool => if i then z else s) (by rintro (_|_); exact ha; exact hb) hc
 
-def projection (n m : ℕ) (s z : ℝ) : Set ℝ :=
-  {h | h ∈ Icc (0:ℝ) 1 ∧ ∃ W : Net n m, ∃ b : X m, stressEq s W b ∧ tiedRisk s W b = z ∧
-      ∀ i j, i ≠ j → ((W.transpose * W) i j)^2 ≤ h * (W.transpose * W) i i * (W.transpose * W) j j}
 
 theorem projection_eq (hm : n ≤ m) (hs : 0 ≤ s) (hu : s < 1)
     (hd : IsLeast (meeting m n s) c) :

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4ScaleLimits
 
 @[expose] public section
@@ -13,8 +14,6 @@ open O4FirstCap Rank SparseUniform
 
 variable {q : ℝ}
 
-def sigma (q : ℝ) := q/3-q^2/4
-def kappa (q : ℝ) := q/4-q^2/2+q^3/4
 def kurt (q : ℝ) := ∫ x, (x-q/2)^4 ∂coordinateLaw (1-q)
 
 theorem mixed_power (hq : 0 ≤ q) (hu : q ≤ 1) (n : ℕ) (hn : 0 < n) :

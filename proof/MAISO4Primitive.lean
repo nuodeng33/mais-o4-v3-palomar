@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Three
 
 @[expose] public section
@@ -12,7 +13,6 @@ open O4FirstCap Rank SparseUniform
 
 open scoped Interval
 variable {a z g b : ℝ}
-def J (a : ℝ) := (a+1)/(3*a^2)
 def phi (a z : ℝ) := (a-1)^2/3 + (a-1)*z + z^2 + J a * (min z 0)^3
 
 theorem Upow (n : ℕ) :

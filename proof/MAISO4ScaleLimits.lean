@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Gradient
 
 @[expose] public section
@@ -10,8 +11,6 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-def curvature (q : ℝ) := bb q (A q) (-A q) (B q)
-def skew (q : ℝ) := cc q (A q) (-A q) (B q)
 
 private theorem compose {f : ℝ → ℝ → ℝ → ℝ → ℝ}
     (hf : ContinuousAt (fun p : ℝ × ℝ × ℝ × ℝ => f p.1 p.2.1 p.2.2.1 p.2.2.2)

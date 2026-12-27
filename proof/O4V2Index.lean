@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Main
 public import O4V2Search
 public import O4V2Choose
@@ -17,14 +18,6 @@ open Set
 namespace MAIS.O4.V2.Pencil
 noncomputable section
 
-def Certified (y : ℝ) : Prop :=
-  (1985:ℝ)/86218 < y ∧ y < (3947:ℝ)/171437 ∧
-  (E y = 0 ∧ ∀ t ∈ Icc ((1985:ℝ)/86218) ((3947:ℝ)/171437), E t = 0 → t = y) ∧
-  characteristic.natDegree = 9 ∧ characteristic.eval y = 0 ∧
-  volume rep (project HH) ≠ 0 ∧
-  (∀ t, volume rep (project (tests t true)) = (linearChar rep alpha).eval t * volume rep (project HH)) ∧
-  (∀ t : ℝ, count t = if y < t then 1 else 0) ∧
-  count (1985/86218) = 0 ∧ count (3947/171437) = 1
 
 theorem certify {b : ℝ} (hb : b ∈ Icc (0:ℝ) (1/2)) (hn : N b = 0) :
     Certified (1/4 - 3*C b^2 / H b) := by

@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Rank
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
@@ -18,13 +19,8 @@ variable {n m : ℕ} {S c : ℝ}
 
 
 
-def score (W : Net n m) (b : X m) (i : Fin m) : X m → ℝ :=
-  affineRow ((W.transpose * W) i) (b i)
 
-def active (z x : ℝ) : ℝ := if 0 < z then z - x else 0
 
-def residue (W : Net n m) (b : X m) (i : Fin m) (x : X m) :=
-  active (score W b i x) (x i)
 
 def C₂ (z x d e : ℝ) : ℝ := (z-x)^2 + (2*d^2 + e^2)
 def C₄ (e : ℝ) : ℝ := 2*e^2

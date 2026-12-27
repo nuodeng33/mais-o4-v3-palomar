@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Sublevel
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.Linarith
@@ -19,19 +20,12 @@ noncomputable section
 variable {E I : Type} [TopologicalSpace E] [Fintype I]
 variable (R D L J : E → ℝ) (f : I → E → ℝ) (y : ℝ) (t : ℕ)
 
-def sign (s : Bool) : ℝ := if s then 1 else -1
 
-def penalty (f : I → E → ℝ) (δ : ℝ) (x : E) : ℝ :=
-  ∑ i, (min 0 (f i x + δ))^2
 
-def score (s : Bool) (δ : ℝ) (x : E) : ℝ :=
-  δ * (sign s * D x) * R x * (y+δ-L x) - penalty f δ x - δ^(2*t+3)*J x
 
 def W (δ : ℝ) : Prop := ∃ (s : Bool) (x : E), 0 ≤ R x ∧ 0 ≤ sign s * D x ∧
     0 < score R D L J f y t s δ x
 
-def M (δ : ℝ) : Prop := ∃ (s : Bool) (x : E), 0 < R x ∧ 0 < sign s * D x ∧
-    0 < score R D L J f y t s δ x ∧ IsLocalMax (score R D L J f y t s δ) x
 
 omit [TopologicalSpace E] in
 theorem necessary {s : Bool} {x : E} {δ : ℝ}

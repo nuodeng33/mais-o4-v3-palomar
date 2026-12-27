@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Fresh
 public import Mathlib.LinearAlgebra.Matrix.Dual
 public import Mathlib.LinearAlgebra.Matrix.Rank
@@ -20,8 +21,6 @@ variable {n m : ℕ} {S c : ℝ}
 
 
 
-def remaining (W : Net n m) (i : Fin m) : Submodule ℝ (X n) :=
-  Submodule.span ℝ (W.col '' {j | j ≠ i})
 
 theorem fresh_exists {W : Net n m} {i : Fin m} (h : remaining W i ≠ ⊤) :
     ∃ u : X n, perpendicular W i u ∧ u ⬝ᵥ u = 1 := by

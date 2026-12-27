@@ -9,9 +9,11 @@ This adaptation preserves the published mathematical scope in `SCOPE.md`, with
 The standalone Challenge imports canonical Mathlib; the Solution imports
 its own proof closure, not the Challenge.
 
-Local source replay and the two exports were completed. All 17 selected
-Solution axiom reports contain only propext, Classical.choice and Quot.sound.
-This is **not an official Palomar mechanical preflight or Comparator pass**.
+Local strict source replay and stock compareAt/checkAxioms passed on all
+original 17 theorem and four definition targets. All 17 selected Solution axiom
+reports contain only propext, Classical.choice and Quot.sound. The full independent
+empty-kernel replay also passed, as did the canonical Challenge module comparison. This private
+local verification is **not an additional official Palomar preflight or registry verdict**.
 See the precise scope in `SCOPE.md` and the exact target list in
 `comparator.json`.
 

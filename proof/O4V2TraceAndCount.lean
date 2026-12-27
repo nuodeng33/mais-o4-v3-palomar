@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISHermiteQuery
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.Algebra.Algebra.Prod
@@ -317,8 +318,6 @@ noncomputable section
 variable {ι κ : Type} {A : Type} [CommRing A] [Algebra ℝ A]
 variable [Fintype κ] [DecidableEq κ]
 
-def hermite (b : Basis κ ℝ A) (g : A) : Matrix κ κ ℝ :=
-  fun i j => ∑ k, b.repr (g * b i * b j * b k) k
 
 def traceIso (b : Basis κ ℝ A) (g : A) :
     (weightedTrace g).IsometryEquiv (hermite b g).toBilin'.toQuadraticMap := by
@@ -339,7 +338,6 @@ def traceIso (b : Basis κ ℝ A) (g : A) :
 
 variable (I : Ideal (MvPolynomial ι ℝ))
 
-abbrev Coord (I : Ideal (MvPolynomial ι ℝ)) := MvPolynomial ι ℝ ⧸ I
 
 def point (f : Coord I →ₐ[ℝ] ℝ) : ι → ℝ :=
   f.comp (Ideal.Quotient.mkₐ ℝ I) ∘ X
@@ -401,13 +399,7 @@ theorem hermite_symm (b : Basis (Fin d) ℝ (Coord I)) (g : Coord I) :
 
 def pattern (p : J → MvPolynomial ι ℝ) (x : ι → ℝ) (j : J) := sign (aeval x (p j))
 
-def query (b : Basis (Fin d) ℝ (Coord I)) (g : MvPolynomial ι ℝ) : ℚ :=
-  (matrixSignature (hermite b (Ideal.Quotient.mk I g)) : ℚ)
 
-def count (b : Basis (Fin d) ℝ (Coord I)) (p : J → MvPolynomial ι ℝ)
-    (s : J → SignType) : ℚ :=
-  ∑ e : J → Fin 3, (∏ i, indicatorCoeff (s i) (e i)) *
-      query b (∏ i, p i ^ (e i).val)
 
 theorem counts (b : Basis (Fin d) ℝ (Coord I)) (p : J → MvPolynomial ι ℝ) :
     ∃ roots : Finset (ι → ℝ), (∀ x, x ∈ roots ↔ ∀ g ∈ I, aeval x g = 0) ∧

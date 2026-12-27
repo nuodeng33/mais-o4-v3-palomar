@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Dimension
 
 @[expose] public section
@@ -12,7 +13,6 @@ open Set Filter
 namespace MAIS.O4.V2.Recover
 noncomputable section
 variable {ι : Type} {d : ℕ}
-def fixes (e : ι ≃ Fin d) (k : ℕ) (x z : ι → ℝ) := ∀ j, (e j).val < k → z j = x j
 
 theorem successive (e : ι ≃ Fin d) {S : Set (ι → ℝ)} (hs : IsCompact S) (hne : S.Nonempty)
     (k : ℕ) (hk : k ≤ d) : ∃ x ∈ S, ∀ i, (e i).val < k → ∀ z ∈ S,
@@ -43,11 +43,6 @@ theorem successive (e : ι ≃ Fin d) {S : Set (ι → ℝ)} (hs : IsCompact S) 
 
 open Physical QR Rank O4FirstCap
 variable {n m : ℕ} {q h y : ℝ}
-abbrev V (n m : ℕ) := Coord n m → ℝ
-def bulk (q : ℝ) (x : V n m) := 1 + R q (ofChart x)
-def physical (n m : ℕ) (q h y : ℝ) : Set (V n m) :=
-  {x | 0 ≤ R q (ofChart x)} ∩ {x | ∀ z, 0 ≤ F h z (ofChart x)} ∩
-    {x | objective (1-q) (ofChart x) ≤ y}
 
 theorem comp (hq : 0 < q) (hu : q < 1) : IsCompact (physical n m q h y) := by
   refine ((ball hq).inter_right ?_).inter_right
@@ -83,14 +78,6 @@ theorem lifted (p : Params n m) (r : Fin n) (hr : 0 ≤ R q p) :
   change _ = _ - _ * (_ + ∑ i, (p.2 i)^2) + _
   ring
 
-abbrev Idx (n m : ℕ) := Edge m ⊕ (Unit ⊕ (Coord n m × Bool ⊕ Unit))
-def residual (q h : ℝ) (e : Coord n m ≃ Fin d) (i : Coord n m) (x : V n m) (a : ℝ) :
-    Idx n m → V n m → ℝ
-  | .inl z, w => F h z (ofChart w)
-  | .inr (.inl _), w => R q (ofChart w)
-  | .inr (.inr (.inl (j,s))), w =>
-      if (e j).val < (e i).val then Witness.sign s * (x j-w j) else 0
-  | .inr (.inr (.inr _)), w => a - w i
 
 variable (e : Coord n m ≃ Fin d) (i : Coord n m) (x : V n m) (a : ℝ)
 
@@ -145,12 +132,7 @@ theorem follows (p : Params n m) (r : Fin n) (hw : ∀ z, 0 ≤ residual q h e i
     · linarith
   · simp only [residual]; linarith [(hc i).2]
 
-def bound (e : Coord n m ≃ Fin d) (i : Coord n m) (x : V n m) (q h y a : ℝ) :=
-  ∃ w ∈ physical n m q h y, fixes e (e i).val x w ∧ w i ≤ a
 
-def strict (e : Coord n m ≃ Fin d) (i : Coord n m) (x : V n m) (q h y a δ : ℝ) :=
-  Witness.M (bulk q) (D ∘ ofChart) (objective (1-q) ∘ ofChart)
-    (J ∘ ofChart) (residual q h e i x a) y (T m) δ
 
 theorem limit (hn : 0 < n) (hq : 0 < q) (hq' : q < 1) :
     bound e i x q h y a ↔ ∀ᶠ δ in 𝓝[>] (0:ℝ), strict e i x q h y a δ := by

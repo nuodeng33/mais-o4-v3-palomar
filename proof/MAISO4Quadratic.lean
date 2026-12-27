@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Orientation
 
 @[expose] public section
@@ -15,8 +16,6 @@ open O4FirstCap Rank SparseUniform
 variable {q z g t : ℝ}
 
 def tail (q g t b : ℝ) := (1-q)*pos2 q g t b + q/4*off q (g+t) b ^ 2
-def iso (q : ℝ) := sigma q * (curvature q+q)
-def rate (q : ℝ) := 4*slope q+2*iso q+tailLoss q
 def Q (q g t u b : ℝ) :=
   slope q*(g+t)^2+iso q*(g^2+t^2)+(1-q)*pos2 q g t b + q*base (1+u) (off q (g+t) b)
 def mag (g t : ℝ) := -(g+t)/2

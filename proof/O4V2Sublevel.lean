@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Selector
 
 @[expose] public section
@@ -15,15 +16,8 @@ namespace MAIS.O4.V2
 noncomputable section
 open O4FirstCap Rank Set Select
 
-abbrev Inputs := Option Bool
-abbrev Table := SignTree Inputs Bool
 
-def pair (q z : ℝ) : Bool → ℝ := fun i => if i then z else q
-def input (q h y : ℝ) : Inputs → ℝ := fun i => Option.elim i y (pair q h)
 
-def Correct (n m : ℕ) (t : Table) : Prop :=
-  ∀ ⦃q h y : ℝ⦄, 0 < q → q < 1 → h ∈ Icc (0:ℝ) 1 →
-    (t.run (input q h y) = true ↔ frontier m n (1-q) (Real.sqrt h) ≤ y)
 
 variable {ι : Type} {m n : ℕ}
 

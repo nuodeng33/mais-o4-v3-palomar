@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Single
 
 @[expose] public section
@@ -12,11 +13,7 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-def mean (q : ℝ) (f : ℝ → ℝ → ℝ) :=
-  ∫ x, ∫ y, f x y ∂coordinateLaw (1-q) ∂coordinateLaw (1-q)
 
-def pos2 (q g t b : ℝ) := mean q fun x y => relu (g*y+(t*x+b))^2
-def neg3 (q g t b : ℝ) := mean q fun x y => min (g*y+(t*x+b)) 0 ^ 3
 
 variable {α : Type} [TopologicalSpace α] [FirstCountableTopology α] [LocallyCompactSpace α]
 variable {q a g t b : ℝ}

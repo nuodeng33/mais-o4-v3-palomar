@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISReLU
 public import MAISSparseUniform
 public import MAISClipping
@@ -464,12 +465,7 @@ theorem below_cap_loss_lower {n m : ℕ} (hn : 0 < n) {S c : ℝ}
     _ ≤ ∑ i, risk i := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) fun i _ _ =>
       integral_nonneg fun x => sq_nonneg _
 
-noncomputable def tiedRisk {n m : ℕ} (S : ℝ) (W : Matrix (Fin n) (Fin m) ℝ) (b : Fin m → ℝ) : ℝ :=
-  ∑ i : Fin m, ∫ x, (x i - relu (b i + ∑ j, (W.transpose * W) i j * x j)) ^ 2 ∂inputLaw m S
 
-def gramCap {n m : ℕ} (W : Matrix (Fin n) (Fin m) ℝ) (c : ℝ) : Prop :=
-  ∀ i j, i ≠ j → |(W.transpose * W) i j| ≤
-    c * Real.sqrt ((W.transpose * W) i i) * Real.sqrt ((W.transpose * W) j j)
 
 theorem gramCap_iff_columns {n m : ℕ} (W : Matrix (Fin n) (Fin m) ℝ) (c : ℝ) :
     gramCap W c ↔ ∀ i j, i ≠ j → |∑ r, W r i * W r j| ≤
@@ -590,11 +586,7 @@ theorem exists_orthogonal_baseline {n m : ℕ} (hm : n ≤ m) {S c : ℝ}
       rw [hU, hl, hcount]
       ring
 
-def attainableRisk (m n : ℕ) (S c : ℝ) : Set ℝ :=
-  {z | ∃ W : Matrix (Fin n) (Fin m) ℝ, ∃ b : Fin m → ℝ,
-    gramCap W c ∧ z = tiedRisk S W b}
 
-noncomputable def frontier (m n : ℕ) (S c : ℝ) : ℝ := sInf (attainableRisk m n S c)
 
 private theorem attainableRisk_bddBelow (m n : ℕ) (S c : ℝ) : BddBelow (attainableRisk m n S c) := by
   refine ⟨0,?_⟩

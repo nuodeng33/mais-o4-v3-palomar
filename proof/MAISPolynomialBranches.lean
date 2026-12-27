@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Data.Sign.Basic
@@ -24,10 +25,6 @@ namespace MAIS.PolynomialBranches
 
 noncomputable section
 
-/-- A finite computation whose branches inspect only polynomial signs. -/
-inductive SignTree (ι : Type*) (α : Type*)
-  | leaf (value : α)
-  | test (polynomial : MvPolynomial ι ℚ) (next : SignType → SignTree ι α)
 
 namespace SignTree
 
@@ -35,9 +32,6 @@ def bind {ι α β : Type*} : SignTree ι α → (α → SignTree ι β) → Sig
   | .leaf a, f => f a
   | .test p next, f => .test p fun s => (next s).bind f
 
-def run {ι α : Type*} (x : ι → ℝ) : SignTree ι α → α
-  | .leaf a => a
-  | .test p next => run x (next (sign (MvPolynomial.aeval x p)))
 
 @[simp] theorem run_leaf {ι α : Type*} (x : ι → ℝ) (a : α) :
     run x (.leaf a) = a := rfl
@@ -76,13 +70,6 @@ def sequenceFinite {ι α β : Type*} [Fintype α] (f : α → SignTree ι β) :
 
 end SignTree
 
-/-- An arithmetic expression in specialized real parameters. -/
-inductive Expr (ι : Type*)
-  | polynomial (p : MvPolynomial ι ℚ)
-  | add (a b : Expr ι)
-  | neg (a : Expr ι)
-  | mul (a b : Expr ι)
-  | inv (a : Expr ι)
 
 namespace Expr
 
@@ -95,12 +82,6 @@ instance {ι : Type*} : Inv (Expr ι) := ⟨.inv⟩
 instance {ι : Type*} : Sub (Expr ι) := ⟨fun a b => a + -b⟩
 instance {ι : Type*} : Div (Expr ι) := ⟨fun a b => a * b⁻¹⟩
 
-def eval {ι : Type*} (x : ι → ℝ) : Expr ι → ℝ
-  | .polynomial p => MvPolynomial.aeval x p
-  | .add a b => eval x a + eval x b
-  | .neg a => -eval x a
-  | .mul a b => eval x a * eval x b
-  | .inv a => (eval x a)⁻¹
 
 @[simp] theorem eval_zero {ι : Type*} (x : ι → ℝ) :
     eval x (0 : Expr ι) = 0 := map_zero (MvPolynomial.aeval x)
@@ -189,6 +170,11 @@ def signTree {ι : Type*} (a : Expr ι) : SignTree ι SignType :=
 
 end Expr
 
+theorem eval_polynomial_original {ι : Type*} (x : ι → ℝ) (p : MvPolynomial ι ℚ) :
+    Expr.eval x (.polynomial p) = MvPolynomial.aeval x p := rfl
+
+#print axioms MAIS.PolynomialBranches.SignTree.run_test
+#print axioms MAIS.PolynomialBranches.eval_polynomial_original
 #print axioms MAIS.PolynomialBranches.Expr.run_signTree
 
 end

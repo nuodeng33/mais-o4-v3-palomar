@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 public import O4V2Physical
@@ -46,9 +47,6 @@ def val (p : P κ ι) : Fn κ ι := fun θ x => aeval x (atθ θ p)
 @[simp] theorem val_X (θ : κ → ℝ) (x : ι → ℝ) (i : ι) :
     val (X i) θ x = x i := by simp [val,atθ]
 
-structure Leaf (κ ι : Type) where
-  body : P κ ι
-  guards : List (P κ ι)
 
 def active (c : Leaf κ ι) (θ : κ → ℝ) (x : ι → ℝ) := ∀ g ∈ c.guards, 0 ≤ val g θ x
 
@@ -298,14 +296,9 @@ noncomputable section
 open Rank O4FirstCap Physical
 variable {n m : ℕ}
 
-abbrev Free (n m : ℕ) := {z : Fin n × Fin m // z.1.val ≤ z.2.val}
-abbrev Coord (n m : ℕ) := Free n m ⊕ Fin m
 
 def upper (p : Params n m) := ∀ (i : Fin n) (j : Fin m), j.val < i.val → p.1 i j = 0
 
-def ofChart (x : Coord n m → ℝ) : Params n m :=
-  (fun i j => if h : i.val ≤ j.val then x (.inl ⟨(i,j),h⟩) else 0,
-   fun i => x (.inr i))
 
 def toChart (p : Params n m) : Coord n m → ℝ :=
   Sum.elim (fun z => p.1 z.val.1 z.val.2) p.2

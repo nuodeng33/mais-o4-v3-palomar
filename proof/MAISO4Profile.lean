@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4SingletonGerm
 
 @[expose] public section
@@ -13,8 +14,6 @@ open O4FirstCap Rank SparseUniform
 
 variable {q b z g t : ℝ}
 
-def lag (q b : ℝ) := mean q fun x y => relu (b-x-y)
-def equation (q b : ℝ) := 2*(1-q)*lag q b+q/2*(b-q)
 
 theorem cont_lag (q : ℝ) : Continuous (lag q) := by
   unfold lag mean
@@ -69,9 +68,6 @@ theorem profile_exists (hq : 0 < q) (hu : q < 1) :
     hc.continuousOn (show 0 ∈ Icc (equation q 0) (equation q q) from ⟨h₁.le,h₂.le⟩)
   exact ⟨b,hl.lt_of_ne (by rintro rfl;linarith),hr.lt_of_ne (by rintro rfl;linarith),h⟩
 
-def offset (q : ℝ) := if h : ∃ b, 0 < b ∧ b < q ∧ equation q b = 0 then
-    Classical.choose h else 0
-def height (q : ℝ) := 3*(q-offset q)/2
 theorem offset_spec (hq : 0 < q) (hu : q < 1) :
     0 < offset q ∧ offset q < q ∧ equation q (offset q) = 0 := by
   rw [offset,dif_pos (profile_exists hq hu)]

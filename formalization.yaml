@@ -59,7 +59,12 @@ review:
   notes: >-
     The pinned Lean 4.37.1 Challenge and Solution sources were elaborated and
     all 17 selected Solution theorems reported only the standard three axioms.
-    Both exports were completed with the official Lean exporter. The full
-    Palomar mechanical preflight and Comparator judgment remain pending.
-    The zero sorry count applies to the Solution and its proof dependency
-    closure, not the deliberate Challenge placeholders.
+    The normal proof-side transparent shared prefix is identical to the standalone
+    Challenge prefix. Local stock compareAt (36028 reached constants on each
+    side) and proof-body checkAxioms (65756 constants) passed for the original
+    17 theorem and four implementation targets, including the canonical public
+    Challenge module name. Independent whole empty-kernel leanchecker --fresh
+    replay of O4V3PalomarSolution exited zero. A further official workflow has
+    not been run; no registry submission has been made. The zero sorry
+    count applies to the Solution and its proof dependency closure, not the
+    21 deliberate Challenge placeholders.

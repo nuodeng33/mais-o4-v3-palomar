@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISSparseUniform
 public import Mathlib.MeasureTheory.Integral.Average
 
@@ -17,7 +18,6 @@ noncomputable section
 open SparseUniform
 variable {n m : ℕ} {S c : ℝ}
 
-abbrev X (m : ℕ) := Fin m → ℝ
 
 
 theorem good_slice (hS : 0 ≤ S) (hu : S ≤ 1) (i : Fin m)

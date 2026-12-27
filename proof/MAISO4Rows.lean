@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4FirstCap
 public import MAISO4Slice
 
@@ -16,17 +17,10 @@ noncomputable section
 open SparseUniform O4FirstCap
 variable {n m : ℕ} {S c : ℝ}
 
-abbrev Net (n m : ℕ) := Matrix (Fin n) (Fin m) ℝ
 
 
-def affineRow (g : X m) (d : ℝ) (x : X m) : ℝ :=
-  d + ∑ k, g k * x k
 
-def err (g : X m) (d : ℝ) (j : Fin m) (x : X m) : ℝ :=
-  (x j - relu (affineRow g d x)) ^ 2
 
-def row (S : ℝ) (W : Net n m) (b : X m) (j : Fin m) : ℝ :=
-  ∫ x, err ((W.transpose * W) j) (b j) j x ∂inputLaw m S
 
 theorem tied_total (W : Net n m) (b : X m) :
     tiedRisk S W b = ∑ i, row S W b i := rfl

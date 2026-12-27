@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4MomentsLimit
 public import MAISO4Quadratic
 
@@ -14,11 +15,6 @@ namespace MAIS.O4.Endpoint
 noncomputable section
 open O4FirstCap Rank SparseUniform
 
-def thirdTerm (q g t u b : ℝ) :=
-  -slope q*u*(g+t)^2+skew q*kappa q*(g^3+t^3)+(2*q/3)*neg3 q g t b
-def rho (q : ℝ) := Real.sqrt (A q/2)
-def alpha (q : ℝ) := rate q*(A q/2)
-def beta (q : ℝ) := rho q ^ 3 * (thirdTerm q (-1) (-1) (height q) (offset q)+rate q*height q)
 
 theorem offset_rate : Tendsto (fun q => offset q/q) small (𝓝 0) := by
   refine squeeze_zero' ?_ ?_ tend_q

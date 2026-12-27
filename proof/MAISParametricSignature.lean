@@ -86,7 +86,9 @@ private theorem map_schurComplement {ι : Type*} {n : ℕ} (A : Matrix (Fin (n +
     (x : ι → ℝ) :
     (schurComplement A).map (Expr.eval x) = schurComplement (A.map (Expr.eval x)) := by
   ext i j
-  simp [schurComplement]
+  change Expr.eval x (A i.succ j.succ - A i.succ 0 * A 0 j.succ / A 0 0) =
+    Expr.eval x (A i.succ j.succ) - Expr.eval x (A i.succ 0) * Expr.eval x (A 0 j.succ) / Expr.eval x (A 0 0)
+  simp only [Expr.eval_sub, Expr.eval_mul, Expr.eval_div]
 
 /-- Compile the signature algorithm of a parameter-dependent matrix.
 Every test in the output tree is a polynomial in the parameters. -/

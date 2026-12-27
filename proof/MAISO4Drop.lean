@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import MAISO4Rank
 
 @[expose] public section
@@ -47,7 +48,6 @@ theorem omit_loss {W : Net n (m+1)} {b : X (m+1)} (hS : 0 ≤ S) (hu : S < 1)
 def detachable (W : Net n m) (b : X m) (S : ℝ) (z : X m) : Prop :=
   W.mulVec z = 0 ∧ (∑ i, z i ^ 2) = 1 ∧ ∀ i, z i = 0 → row S W b i = 0
 
-def supportSize (z : X m) : ℕ := (Finset.univ.filter fun i => z i ≠ 0).card
 
 theorem support_count (z : X m) :
     supportSize z = ∑ i, if z i ≠ 0 then 1 else 0 := by

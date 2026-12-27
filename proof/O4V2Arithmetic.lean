@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Sublevel
 public import O4V2ArithmeticEncoding
 public import Mathlib.FieldTheory.PrimitiveElement
@@ -12,22 +13,11 @@ open scoped Topology
 open Filter Set Polynomial
 namespace MAIS.O4.V2.Exact
 
-abbrev U := T Unit
 
 namespace T
 variable {ι κ : Type}
 
-def sub (v : ι → T κ) : T ι → T κ
-  | .lit q => .lit q
-  | .var i => v i
-  | .add p q => .add (p.sub v) (q.sub v)
-  | .mul p q => .mul (p.sub v) (q.sub v)
 
-noncomputable def val (x : ι → ℝ) : T ι → ℝ
-  | .lit q => q
-  | .var i => x i
-  | .add p q => p.val x + q.val x
-  | .mul p q => p.val x * q.val x
 
 theorem sub_val (p : T ι) (v : ι → T κ) (x : κ → ℝ) :
     (p.sub v).val x = p.val (fun i => (v i).val x) := by
@@ -47,11 +37,6 @@ end T
 
 namespace T
 
-def rat (x : ℚ) : U → ℚ
-  | .lit q => q
-  | .var _ => x
-  | .add p q => p.rat x + q.rat x
-  | .mul p q => p.rat x * q.rat x
 
 noncomputable def poly : U → ℚ[X]
   | .lit q => C q
@@ -59,13 +44,7 @@ noncomputable def poly : U → ℚ[X]
   | .add p q => p.poly + q.poly
   | .mul p q => p.poly * q.poly
 
-def deg : U → ℕ
-  | .lit _ => 0
-  | .var _ => 1
-  | .add p q => max p.deg q.deg
-  | .mul p q => p.deg + q.deg
 
-noncomputable def real (p : U) (x : ℝ) := p.val (fun _ => x)
 theorem rat_spec (p : U) (x : ℚ) : p.rat x = p.poly.eval x := by
   induction p <;> simp [rat,poly, *]
 
@@ -100,8 +79,6 @@ theorem from_poly (P : ℚ[X]) : ∃ p : U, p.poly = P := by
     obtain ⟨f,hf⟩ := h
     exact ⟨.mul f (.var ()),by rw [poly,hf,poly,pow_succ,mul_assoc]⟩
 
-def equal (p q : U) : Bool :=
-  decide (∀ i : Fin (max p.deg q.deg + 1), p.rat i.val = q.rat i.val)
 
 theorem equal_spec (p q : U) : p.equal q = true ↔ p.poly = q.poly := by
   simp only [equal,decide_eq_true_eq,rat_spec]
@@ -117,11 +94,6 @@ theorem equal_spec (p q : U) : p.equal q = true ↔ p.poly = q.poly := by
   · intro h i
     rw [h]
 
-def err (l u : ℚ) : U → ℚ
-  | .lit _ => 0
-  | .var _ => u-l
-  | .add p q => p.err l u + q.err l u
-  | .mul p q => p.err l u * q.err l u + p.err l u * |q.rat l| + |p.rat l| * q.err l u
 
 noncomputable def bound (l u : ℝ) : U → ℝ
   | .lit _ => 0
@@ -160,7 +132,6 @@ theorem bound_le (p : U) {x l u : ℝ} (hx : x ∈ Icc l u) : |p.real x - p.real
     exact add_le_add (add_le_add (mul_le_mul hp hq (abs_nonneg _) ((abs_nonneg _).trans hp))
       (mul_le_mul_of_nonneg_right hp (abs_nonneg _))) (mul_le_mul_of_nonneg_left hq (abs_nonneg _))
 
-def positive (p : U) (l u : ℚ) : Bool := decide (p.err l u < p.rat l)
 
 theorem positive_sound (p : U) {l u : ℚ} (hp : p.positive l u = true)
     {x : ℝ} (hx : x ∈ Icc (l:ℝ) (u:ℝ)) : 0 < p.real x := by

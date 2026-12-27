@@ -1,5 +1,6 @@
 module
 
+public import O4StatementCore
 public import O4V2Sublevel
 
 @[expose] public section
@@ -13,9 +14,6 @@ open Rank O4FirstCap
 noncomputable section
 variable {n m : ℕ}
 
-def radius (q : ℝ) (W : Net n m) (b : X m) : ℝ :=
-  1 + 16*m / (Nat.cast (R := ℝ) (3 : ℕ)) + (m:ℝ)*(1+16*m / (Nat.cast (R := ℝ) (3 : ℕ)))^2 -
-    q^2 * ((∑ i, ∑ r, (W r i)^2) + ∑ i, (b i)^2)
 
 theorem radius_bound {q : ℝ} (hq : 0 < q) (h1 : q < 1) (W : Net n m) (b : X m)
     (hg : ∀ i, (W.transpose * W) i i ≤ K (1-q))
