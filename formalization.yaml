@@ -64,7 +64,6 @@ review:
     side) and proof-body checkAxioms (65756 constants) passed for the original
     17 theorem and four implementation targets, including the canonical public
     Challenge module name. Independent whole empty-kernel leanchecker --fresh
-    replay of O4V3PalomarSolution exited zero. A further official workflow has
-    not been run; no registry submission has been made. The zero sorry
+    replay of O4V3PalomarSolution exited zero. The zero sorry
     count applies to the Solution and its proof dependency closure, not the
     21 deliberate Challenge placeholders.
